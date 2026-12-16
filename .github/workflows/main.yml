@@ -1,11 +1,14 @@
-name: Compilar mod
 
+Build
+ · YML
+name: Compilar mod
+ 
 on:
   workflow_dispatch:
-
+ 
 permissions:
   contents: read
-
+ 
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -17,6 +20,8 @@ jobs:
           java-version: 21
       - uses: gradle/actions/setup-gradle@v4
       - run: chmod +x gradlew
+      - name: Remover servidor desnecessario que esta fora do ar
+        run: sed -i '/maven\.ladysnake\.org/d' build.gradle
       - run: ./gradlew :neoforge:build --stacktrace
       - uses: actions/upload-artifact@v4
         with:
